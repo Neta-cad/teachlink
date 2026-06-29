@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="dashboard">
+  <div class="dashboard-header">
+    <h1>School Dashboard</h1>
+    <% if (!school) { %>
+      <a href="/schools/create" class="btn btn-primary">Create Your School Profile</a>
+    <% } %>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <% if (school) { %>
+    <div class="dashboard-card">
+      <h2><%= school.school_name %></h2>
+      <p><%= school.location || 'No location set' %></p>
+      <a href="/schools/edit" class="btn-link">Edit School Profile</a>
+    </div>
+
+    <div class="dashboard-section">
+      <div class="dashboard-section-header">
+        <h3>Your Job Postings (<%= jobs.length %>)</h3>
+        <a href="/jobs/post" class="btn btn-primary">+ Post a Job</a>
+      </div>
+
+      <% if (jobs.length === 0) { %>
+        <p class="empty-state">You haven't posted any jobs yet.</p>
+      <% } else { %>
+        <% jobs.forEach(job => { %>
+          <div class="job-row">
+            <div>
+              <h4><%= job.title %></h4>
+              <p><%= job.job_type %> • <%= job.location || 'Remote' %> • <%= job.status %></p>
+            </div>
+            <div class="job-row-actions">
+              <a href="/jobs/<%= job.id %>" class="btn-link">View</a>
+              <a href="/jobs/<%= job.id %>/edit" class="btn-link">Edit</a>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  <% } else { %>
+    <p class="empty-state">You need to create a school profile before posting jobs.</p>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

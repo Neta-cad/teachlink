@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section page-narrow">
+  <div class="page-header">
+    <h1>Upgrade to Pro</h1>
+    <p>Pay via bank transfer, then submit your proof below. We'll review and activate your Pro plan within 24 hours.</p>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="bank-details">
+    <h3>Bank Transfer Details</h3>
+    <p><strong>Bank Name:</strong> Your Bank Name Here</p>
+    <p><strong>Account Number:</strong> 0000000000</p>
+    <p><strong>Account Name:</strong> TeachLink / Your Name</p>
+    <p><strong>Amount:</strong> ₦<%= amount %></p>
+  </div>
+
+  <form action="/upgrade/pay" method="POST" enctype="multipart/form-data" class="auth-form form-card">
+    <input type="hidden" name="plan_type" value="<%= planType %>">
+    <input type="hidden" name="amount" value="<%= amount %>">
+
+    <label for="proof">Payment Proof Screenshot</label>
+    <input type="file" id="proof" name="proof" accept="image/*,.pdf" required>
+    <p style="font-size:13px; color:var(--text-muted); margin-top:-8px;">
+      Upload a screenshot or PDF of your payment receipt (max 5MB).
+    </p>
+
+    <button type="submit" class="btn btn-primary">Submit Payment Proof</button>
+  </form>
+</main>
+
+<%- include('../partials/footer') %>

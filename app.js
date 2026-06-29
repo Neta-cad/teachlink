@@ -44,7 +44,20 @@ app.use((req, res, next) => {
 
 // Routes
 const authRoutes = require('./routes/auth');
+const dashboardRoutes = require('./routes/dashboard');
+const jobRoutes = require('./routes/jobs');
+const tutorRoutes = require('./routes/tutors');
+const adminRoutes = require('./routes/admin');
+const upgradeRoutes = require('./routes/upgrade');
+const schoolRoutes = require('./routes/schools');
+
 app.use('/auth', authRoutes);
+app.use('/dashboard', dashboardRoutes);
+app.use('/jobs', jobRoutes);
+app.use('/tutors', tutorRoutes);
+app.use('/admin', adminRoutes);
+app.use('/upgrade', upgradeRoutes);
+app.use('/schools', schoolRoutes);
 
 app.get('/', (req, res) => {
   res.render('home', { title: 'Home' });

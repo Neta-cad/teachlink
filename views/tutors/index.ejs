@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section">
+  <div class="page-header">
+    <h1>Find a Tutor</h1>
+    <p>Browse verified tutors by subject, level, and location.</p>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <% if (tutors.length === 0) { %>
+    <p class="empty-state">No tutors have joined yet. Check back soon.</p>
+  <% } else { %>
+    <div class="tutor-grid">
+      <% tutors.forEach(tutor => { %>
+        <a href="/tutors/<%= tutor.id %>" class="tutor-card <%= tutor.is_featured ? 'job-card-featured' : '' %>">
+          <% if (tutor.is_featured) { %><span class="featured-tag">Featured</span><% } %>
+          <h3><%= tutor.users ? tutor.users.full_name : 'Tutor' %>
+            <% if (tutor.is_verified) { %><span class="verified-tag">✓</span><% } %>
+          </h3>
+          <p class="tutor-card-bio"><%= tutor.bio ? tutor.bio.slice(0, 90) + (tutor.bio.length > 90 ? '...' : '') : 'No bio added yet.' %></p>
+          <div class="job-card-meta">
+            <% (tutor.subjects || []).slice(0, 3).forEach(s => { %><span><%= s %></span><% }) %>
+          </div>
+          <div class="tutor-card-footer">
+            <span><%= tutor.location || 'Location not set' %></span>
+            <% if (tutor.price_per_hour) { %><span class="tutor-price">₦<%= tutor.price_per_hour %>/hr</span><% } %>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

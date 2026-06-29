@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section page-narrow">
+  <div class="page-header">
+    <h1>Upload a Lesson</h1>
+    <p>Share a short video and learning material with students.</p>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <form action="/lessons/upload" method="POST" class="auth-form form-card">
+    <label for="title">Lesson Title</label>
+    <input type="text" id="title" name="title" placeholder="e.g. Introduction to Algebra" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4" placeholder="What will students learn in this lesson?"></textarea>
+
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" placeholder="e.g. Mathematics">
+
+    <label for="video_url">YouTube Video Link (optional)</label>
+    <input type="url" id="video_url" name="video_url" placeholder="https://youtube.com/watch?v=...">
+
+    <label for="material_url">Learning Material Link (optional)</label>
+    <input type="url" id="material_url" name="material_url" placeholder="Google Drive / Dropbox link to PDF or notes">
+
+    <button type="submit" class="btn btn-primary">Upload Lesson</button>
+  </form>
+</main>
+
+<%- include('../partials/footer') %>

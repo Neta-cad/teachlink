@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section">
+  <div class="page-header">
+    <h1>Manage Jobs</h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="admin-nav">
+    <a href="/admin">Overview</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/jobs">Jobs</a>
+    <a href="/admin/payments">Payments</a>
+    <a href="/admin/reports">Reports</a>
+  </div>
+
+  <div class="admin-table">
+    <% jobs.forEach(job => { %>
+      <div class="admin-row">
+        <div class="admin-row-info">
+          <h4><%= job.title %></h4>
+          <p><%= job.schools ? job.schools.school_name : 'Unknown school' %> • <%= job.status %></p>
+          <div class="job-card-meta">
+            <% if (job.is_featured) { %><span class="tag-pro">Featured</span><% } %>
+            <span><%= job.views_count || 0 %> views</span>
+          </div>
+        </div>
+        <div class="admin-row-actions">
+          <a href="/jobs/<%= job.id %>" class="btn-small">View</a>
+          <form action="/admin/jobs/<%= job.id %>/toggle-featured" method="POST">
+            <button type="submit" class="btn-small"><%= job.is_featured ? 'Unfeature' : 'Feature' %></button>
+          </form>
+          <form action="/admin/jobs/<%= job.id %>/delete" method="POST" onsubmit="return confirm('Remove this job permanently?');">
+            <button type="submit" class="btn-small btn-danger">Remove</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

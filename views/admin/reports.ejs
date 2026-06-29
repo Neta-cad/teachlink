@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section">
+  <div class="page-header">
+    <h1>Reports</h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="admin-nav">
+    <a href="/admin">Overview</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/jobs">Jobs</a>
+    <a href="/admin/payments">Payments</a>
+    <a href="/admin/reports">Reports</a>
+  </div>
+
+  <div class="admin-table">
+    <% if (reports.length === 0) { %>
+      <p class="empty-state">No reports filed yet.</p>
+    <% } %>
+    <% reports.forEach(r => { %>
+      <div class="admin-row">
+        <div class="admin-row-info">
+          <h4><%= r.target_type %> reported</h4>
+          <p>By <%= r.users ? r.users.full_name : 'Unknown' %> • <%= r.reason %></p>
+          <div class="job-card-meta">
+            <span class="status-badge status-<%= r.status === 'open' ? 'pending' : 'hired' %>"><%= r.status %></span>
+          </div>
+        </div>
+        <div class="admin-row-actions">
+          <form action="/admin/reports/<%= r.id %>/status" method="POST">
+            <select name="status" onchange="this.form.submit()">
+              <option value="open" <%= r.status === 'open' ? 'selected' : '' %>>Open</option>
+              <option value="reviewed" <%= r.status === 'reviewed' ? 'selected' : '' %>>Reviewed</option>
+              <option value="dismissed" <%= r.status === 'dismissed' ? 'selected' : '' %>>Dismissed</option>
+              <option value="action_taken" <%= r.status === 'action_taken' ? 'selected' : '' %>>Action Taken</option>
+            </select>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

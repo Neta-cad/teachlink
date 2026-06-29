@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section">
+  <div class="page-header">
+    <h1>Manage Users</h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="admin-nav">
+    <a href="/admin">Overview</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/jobs">Jobs</a>
+    <a href="/admin/payments">Payments</a>
+    <a href="/admin/reports">Reports</a>
+  </div>
+
+  <div class="admin-table">
+    <% users.forEach(u => { %>
+      <div class="admin-row">
+        <div class="admin-row-info">
+          <h4><%= u.full_name %></h4>
+          <p><%= u.email %> • <%= u.role %></p>
+          <div class="job-card-meta">
+            <% if (u.is_pro) { %><span class="tag-pro">Pro</span><% } %>
+            <% if (u.is_verified) { %><span class="tag-verified">Verified</span><% } %>
+          </div>
+        </div>
+        <div class="admin-row-actions">
+          <form action="/admin/users/<%= u.id %>/toggle-pro" method="POST">
+            <button type="submit" class="btn-small"><%= u.is_pro ? 'Remove Pro' : 'Make Pro' %></button>
+          </form>
+          <form action="/admin/users/<%= u.id %>/toggle-verified" method="POST">
+            <button type="submit" class="btn-small"><%= u.is_verified ? 'Unverify' : 'Verify' %></button>
+          </form>
+          <form action="/admin/users/<%= u.id %>/delete" method="POST" onsubmit="return confirm('Delete this user permanently?');">
+            <button type="submit" class="btn-small btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

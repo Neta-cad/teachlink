@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section">
+  <div class="page-header">
+    <h1>Admin Dashboard</h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="admin-nav">
+    <a href="/admin">Overview</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/jobs">Jobs</a>
+    <a href="/admin/payments">Payments</a>
+    <a href="/admin/reports">Reports</a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-number"><%= stats.userCount %></span>
+      <span class="stat-label">Total Users</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number"><%= stats.jobCount %></span>
+      <span class="stat-label">Job Postings</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number"><%= stats.tutorCount %></span>
+      <span class="stat-label">Tutors</span>
+    </div>
+    <div class="stat-card stat-alert">
+      <span class="stat-number"><%= stats.pendingPayments %></span>
+      <span class="stat-label">Pending Payments</span>
+    </div>
+    <div class="stat-card stat-alert">
+      <span class="stat-number"><%= stats.openReports %></span>
+      <span class="stat-label">Open Reports</span>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

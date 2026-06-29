@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section page-narrow">
+  <div class="page-header">
+    <h1>Edit Your Tutor Profile</h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <% if (!user.is_pro) { %>
+    <p class="empty-state">Free plan: 1 subject only. <a href="/upgrade">Upgrade to Pro</a> to list unlimited subjects and show your contact info.</p>
+  <% } %>
+
+  <form action="/tutors/edit" method="POST" class="auth-form form-card">
+    <label for="bio">Bio</label>
+    <textarea id="bio" name="bio" rows="4" required><%= tutor.bio || '' %></textarea>
+
+    <label for="qualifications">Qualifications</label>
+    <input type="text" id="qualifications" name="qualifications" value="<%= tutor.qualifications || '' %>">
+
+    <label for="experience_years">Years of Experience</label>
+    <input type="number" id="experience_years" name="experience_years" value="<%= tutor.experience_years || '' %>">
+
+    <label for="subjects">Subjects (comma separated)<% if (!user.is_pro) { %> — free plan uses only the first one<% } %></label>
+    <input type="text" id="subjects" name="subjects" value="<%= (tutor.subjects || []).join(', ') %>" required>
+
+    <label for="levels">Levels Taught (comma separated)</label>
+    <input type="text" id="levels" name="levels" value="<%= (tutor.levels || []).join(', ') %>">
+
+    <label for="price_per_hour">Price per Hour (₦)</label>
+    <input type="number" id="price_per_hour" name="price_per_hour" value="<%= tutor.price_per_hour || '' %>">
+
+    <label for="location">Location</label>
+    <input type="text" id="location" name="location" value="<%= tutor.location || '' %>">
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+  </form>
+</main>
+
+<%- include('../partials/footer') %>

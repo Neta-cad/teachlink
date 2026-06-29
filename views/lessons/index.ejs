@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section">
+  <div class="page-header">
+    <h1>Learning Hub</h1>
+    <p>Free lessons and downloadable materials from our tutors.</p>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <% if (lessons.length === 0) { %>
+    <p class="empty-state">No lessons uploaded yet. Check back soon.</p>
+  <% } else { %>
+    <div class="tutor-grid">
+      <% lessons.forEach(lesson => { %>
+        <a href="/lessons/<%= lesson.id %>" class="tutor-card">
+          <h3><%= lesson.title %></h3>
+          <p class="tutor-card-bio">
+            By <%= lesson.tutors && lesson.tutors.users ? lesson.tutors.users.full_name : 'A tutor' %>
+          </p>
+          <div class="job-card-meta">
+            <% if (lesson.subject) { %><span><%= lesson.subject %></span><% } %>
+            <% if (lesson.video_url) { %><span>🎬 Video</span><% } %>
+            <% if (lesson.material_url) { %><span>📄 Material</span><% } %>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

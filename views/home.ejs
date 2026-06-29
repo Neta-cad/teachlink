@@ -1,30 +1,51 @@
 <%- include('partials/header') %>
 <%- include('partials/navbar') %>
 
-<main class="hero">
-  <div class="hero-content">
-    <h1>Find Teaching Jobs, Tutors & Schools — All in One Place</h1>
-    <p>TeachLink connects schools, teachers, tutors, and parents across the education community.</p>
-
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Education, connected</span>
+    <h1>Where schools, teachers, tutors<br>and parents find each other</h1>
+    <p class="hero-sub">Post a job. Find a tutor. Build a career. TeachLink brings the whole education community onto one trusted platform.</p>
     <div class="hero-buttons">
       <a href="/jobs" class="btn btn-primary">Browse Jobs</a>
-      <a href="/tutors" class="btn btn-secondary">Find a Tutor</a>
+      <a href="/tutors" class="btn btn-outline">Find a Tutor</a>
     </div>
   </div>
-</main>
+</header>
 
-<section class="features">
-  <div class="feature-card">
-    <h3>For Schools</h3>
-    <p>Post job openings and find qualified teachers and staff quickly.</p>
+<section class="roles">
+  <div class="roles-inner">
+    <h2>Built for everyone in education</h2>
+    <div class="role-grid">
+      <a href="/auth/register" class="role-card">
+        <span class="role-tag">For Schools</span>
+        <h3>Hire great teachers, faster</h3>
+        <p>Post openings, manage applicants, and find staff who fit your school.</p>
+      </a>
+      <a href="/auth/register" class="role-card">
+        <span class="role-tag">For Teachers</span>
+        <h3>Find your next classroom</h3>
+        <p>Browse real teaching jobs and apply directly — no middlemen.</p>
+      </a>
+      <a href="/auth/register" class="role-card">
+        <span class="role-tag">For Tutors</span>
+        <h3>Turn your knowledge into income</h3>
+        <p>Create a profile, list your subjects, and get booked by students.</p>
+      </a>
+      <a href="/auth/register" class="role-card">
+        <span class="role-tag">For Parents</span>
+        <h3>Find the right tutor</h3>
+        <p>Search verified tutors by subject, level, and location near you.</p>
+      </a>
+    </div>
   </div>
-  <div class="feature-card">
-    <h3>For Job Seekers</h3>
-    <p>Browse and apply to teaching jobs at schools near you.</p>
-  </div>
-  <div class="feature-card">
-    <h3>For Tutors</h3>
-    <p>Create a profile and connect with students looking for lessons.</p>
+</section>
+
+<section class="cta-band">
+  <div class="cta-inner">
+    <h2>Ready to get started?</h2>
+    <p>Join TeachLink free — upgrade anytime for more visibility and tools.</p>
+    <a href="/auth/register" class="btn btn-light">Create your free account</a>
   </div>
 </section>
 

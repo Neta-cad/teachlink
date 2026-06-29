@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="dashboard">
+  <div class="dashboard-header">
+    <h1>Tutor Dashboard</h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <% if (!tutor) { %>
+    <p class="empty-state">You haven't created your tutor profile yet.</p>
+    <a href="/tutors/create" class="btn btn-primary">Create Your Tutor Profile</a>
+  <% } else { %>
+    <div class="dashboard-card">
+      <h2>Your Profile</h2>
+      <p><%= tutor.bio || 'No bio added yet.' %></p>
+      <p><strong>Subjects:</strong> <%= (tutor.subjects || []).join(', ') || 'None added' %></p>
+      <p><strong>Price:</strong> <%= tutor.price_per_hour ? '₦' + tutor.price_per_hour + '/hr' : 'Not set' %></p>
+      <p><strong>Status:</strong>
+        <% if (tutor.is_verified) { %> Verified <% } %>
+        <% if (tutor.is_featured) { %> • Featured (Pro) <% } %>
+      </p>
+      <a href="/tutors/edit" class="btn-link">Edit Profile</a>
+    </div>
+
+    <div class="dashboard-section">
+      <h3>Bookings</h3>
+      <p class="empty-state">Booking requests will appear here once students start booking you.</p>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

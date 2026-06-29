@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section page-narrow">
+  <%- include('../partials/alerts') %>
+
+  <div class="job-detail-header">
+    <% if (job.is_featured) { %><span class="featured-tag">Featured</span><% } %>
+    <h1><%= job.title %></h1>
+    <p class="job-card-school">
+      <%= job.schools ? job.schools.school_name : 'A school' %>
+      <% if (job.schools && job.schools.is_verified) { %> <span class="verified-tag">✓ Verified</span><% } %>
+    </p>
+    <div class="job-card-meta">
+      <span><%= job.job_type %></span>
+      <span><%= job.location || 'Remote' %></span>
+      <% if (job.subject) { %><span><%= job.subject %></span><% } %>
+      <% if (job.salary_min) { %><span>₦<%= job.salary_min %><% if (job.salary_max) { %> - ₦<%= job.salary_max %><% } %></span><% } %>
+    </div>
+  </div>
+
+  <div class="job-detail-body">
+    <h3>Job Description</h3>
+    <p><%= job.description %></p>
+
+    <% if (job.schools && job.schools.description) { %>
+      <h3>About <%= job.schools.school_name %></h3>
+      <p><%= job.schools.description %></p>
+    <% } %>
+  </div>
+
+  <div class="job-apply-box">
+    <% if (!user) { %>
+      <p>Please <a href="/auth/login">log in</a> as a job seeker to apply.</p>
+    <% } else if (user.role !== 'jobseeker') { %>
+      <p class="empty-state">Only job seeker accounts can apply to jobs.</p>
+    <% } else if (alreadyApplied) { %>
+      <p class="status-badge status-pending">You already applied to this job</p>
+    <% } else { %>
+      <form action="/jobs/<%= job.id %>/apply" method="POST" enctype="multipart/form-data" class="auth-form">
+        <label for="cv">Upload Your CV (optional, PDF or image)</label>
+        <input type="file" id="cv" name="cv" accept=".pdf,image/*">
+
+        <label for="cover_letter">Cover Letter (optional)</label>
+        <textarea id="cover_letter" name="cover_letter" rows="4" placeholder="Tell the school why you're a great fit..."></textarea>
+        <button type="submit" class="btn btn-primary">Apply Now</button>
+      </form>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

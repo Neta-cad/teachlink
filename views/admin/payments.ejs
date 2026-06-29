@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section">
+  <div class="page-header">
+    <h1>Manage Payments</h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="admin-nav">
+    <a href="/admin">Overview</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/jobs">Jobs</a>
+    <a href="/admin/payments">Payments</a>
+    <a href="/admin/reports">Reports</a>
+  </div>
+
+  <div class="admin-table">
+    <% if (payments.length === 0) { %>
+      <p class="empty-state">No payment submissions yet.</p>
+    <% } %>
+    <% payments.forEach(p => { %>
+      <div class="admin-row">
+        <div class="admin-row-info">
+          <h4><%= p.users ? p.users.full_name : 'Unknown user' %></h4>
+          <p><%= p.users ? p.users.email : '' %> • <%= p.plan_type %> • ₦<%= p.amount %></p>
+          <div class="job-card-meta">
+            <span class="status-badge status-<%= p.status === 'pending' ? 'pending' : (p.status === 'approved' ? 'hired' : 'rejected') %>"><%= p.status %></span>
+            <% if (p.proof_url) { %><a href="<%= p.proof_url %>" target="_blank" class="btn-link">View Proof</a><% } %>
+          </div>
+        </div>
+        <% if (p.status === 'pending') { %>
+          <div class="admin-row-actions">
+            <form action="/admin/payments/<%= p.id %>/approve" method="POST" onsubmit="return confirm('Approve this payment and upgrade user to Pro?');">
+              <button type="submit" class="btn-small btn-success">Approve</button>
+            </form>
+            <form action="/admin/payments/<%= p.id %>/reject" method="POST" onsubmit="return confirm('Reject this payment?');">
+              <button type="submit" class="btn-small btn-danger">Reject</button>
+            </form>
+          </div>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

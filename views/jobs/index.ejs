@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section">
+  <div class="page-header">
+    <h1>Find Your Next Teaching Job</h1>
+    <p>Browse open positions at schools across the country.</p>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <% if (jobs.length === 0) { %>
+    <p class="empty-state">No jobs posted yet. Check back soon.</p>
+  <% } else { %>
+    <div class="job-list">
+      <% jobs.forEach(job => { %>
+        <a href="/jobs/<%= job.id %>" class="job-card <%= job.is_featured ? 'job-card-featured' : '' %>">
+          <% if (job.is_featured) { %><span class="featured-tag">Featured</span><% } %>
+          <h3><%= job.title %></h3>
+          <p class="job-card-school">
+            <%= job.schools ? job.schools.school_name : 'A school' %>
+            <% if (job.schools && job.schools.is_verified) { %> <span class="verified-tag">✓ Verified</span><% } %>
+          </p>
+          <div class="job-card-meta">
+            <span><%= job.job_type %></span>
+            <span><%= job.location || 'Remote' %></span>
+            <% if (job.subject) { %><span><%= job.subject %></span><% } %>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

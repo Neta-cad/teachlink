@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="dashboard">
+  <div class="dashboard-header">
+    <h1>My Applications</h1>
+    <a href="/jobs" class="btn btn-primary">Browse Jobs</a>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <% if (applications.length === 0) { %>
+    <p class="empty-state">You haven't applied to any jobs yet.</p>
+  <% } else { %>
+    <% applications.forEach(app => { %>
+      <div class="job-row">
+        <div>
+          <h4><%= app.jobs ? app.jobs.title : 'Job no longer available' %></h4>
+          <p><%= app.jobs ? app.jobs.location : '' %></p>
+        </div>
+        <div class="status-badge status-<%= app.status %>">
+          <%= app.status %>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

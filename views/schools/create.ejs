@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section page-narrow">
+  <div class="page-header">
+    <h1>Create Your School Profile</h1>
+    <p>This is needed before you can post jobs.</p>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <form action="/schools/create" method="POST" class="auth-form form-card">
+    <label for="school_name">School Name</label>
+    <input type="text" id="school_name" name="school_name" placeholder="e.g. Bright Future Academy" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4" placeholder="Tell candidates about your school..."></textarea>
+
+    <label for="location">Location</label>
+    <input type="text" id="location" name="location" placeholder="e.g. Lagos, Nigeria">
+
+    <label for="address">Full Address</label>
+    <input type="text" id="address" name="address" placeholder="e.g. 12 School Road, Ikeja">
+
+    <label for="contact_email">Contact Email</label>
+    <input type="email" id="contact_email" name="contact_email" placeholder="school@example.com">
+
+    <label for="contact_phone">Contact Phone</label>
+    <input type="text" id="contact_phone" name="contact_phone" placeholder="e.g. 08012345678">
+
+    <button type="submit" class="btn btn-primary">Create School Profile</button>
+  </form>
+</main>
+
+<%- include('../partials/footer') %>

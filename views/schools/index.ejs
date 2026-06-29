@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section">
+  <div class="page-header">
+    <h1>Schools on TeachLink</h1>
+    <p>Browse schools currently hiring and offering opportunities.</p>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <% if (schools.length === 0) { %>
+    <p class="empty-state">No schools have joined yet.</p>
+  <% } else { %>
+    <div class="tutor-grid">
+      <% schools.forEach(school => { %>
+        <a href="/schools/<%= school.id %>" class="tutor-card <%= school.is_featured ? 'job-card-featured' : '' %>">
+          <% if (school.is_featured) { %><span class="featured-tag">Featured</span><% } %>
+          <h3><%= school.school_name %>
+            <% if (school.is_verified) { %><span class="verified-tag">✓</span><% } %>
+          </h3>
+          <p class="tutor-card-bio"><%= school.description ? school.description.slice(0, 90) + (school.description.length > 90 ? '...' : '') : 'No description yet.' %></p>
+          <div class="tutor-card-footer">
+            <span><%= school.location || 'Location not set' %></span>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

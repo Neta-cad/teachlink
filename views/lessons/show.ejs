@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section page-narrow">
+  <%- include('../partials/alerts') %>
+
+  <div class="job-detail-header">
+    <h1><%= lesson.title %></h1>
+    <p class="job-card-school">
+      By <%= lesson.tutors && lesson.tutors.users ? lesson.tutors.users.full_name : 'A tutor' %>
+      <% if (lesson.tutors) { %> • <a href="/tutors/<%= lesson.tutors.id %>" class="btn-link">View Tutor Profile</a><% } %>
+    </p>
+    <div class="job-card-meta">
+      <% if (lesson.subject) { %><span><%= lesson.subject %></span><% } %>
+      <span><%= lesson.views_count || 0 %> views</span>
+    </div>
+  </div>
+
+  <% if (lesson.video_url) { %>
+    <%
+      let embedUrl = lesson.video_url;
+      const ytMatch = lesson.video_url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+      if (ytMatch) embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}`;
+    %>
+    <div class="video-embed">
+      <iframe src="<%= embedUrl %>" frameborder="0" allowfullscreen></iframe>
+    </div>
+  <% } %>
+
+  <div class="job-detail-body">
+    <h3>About this lesson</h3>
+    <p><%= lesson.description || 'No description provided.' %></p>
+  </div>
+
+  <% if (lesson.material_url) { %>
+    <div class="job-apply-box">
+      <h3 style="margin-bottom:14px;">Learning Material</h3>
+      <a href="<%= lesson.material_url %>" target="_blank" class="btn btn-primary">Download Material</a>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

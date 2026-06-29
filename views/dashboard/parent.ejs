@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="dashboard">
+  <div class="dashboard-header">
+    <h1>My Dashboard</h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="dashboard-section">
+    <h3>Find a Tutor</h3>
+    <p class="empty-state">Browse our tutor directory to find the right fit for your child.</p>
+    <a href="/tutors" class="btn btn-primary">Browse Tutors</a>
+  </div>
+
+  <div class="dashboard-section">
+    <h3>Your Bookings</h3>
+    <p class="empty-state">Your lesson bookings will appear here once you book a tutor.</p>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

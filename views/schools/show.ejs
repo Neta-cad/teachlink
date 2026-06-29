@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section page-narrow">
+  <%- include('../partials/alerts') %>
+
+  <div class="job-detail-header">
+    <% if (school.is_featured) { %><span class="featured-tag">Featured</span><% } %>
+    <h1><%= school.school_name %>
+      <% if (school.is_verified) { %><span class="verified-tag">✓ Verified</span><% } %>
+    </h1>
+    <div class="job-card-meta">
+      <% if (school.location) { %><span><%= school.location %></span><% } %>
+    </div>
+  </div>
+
+  <div class="job-detail-body">
+    <h3>About</h3>
+    <p><%= school.description || 'This school has not added a description yet.' %></p>
+
+    <% if (school.address) { %>
+      <h3>Address</h3>
+      <p><%= school.address %></p>
+    <% } %>
+
+    <% if (school.contact_email || school.contact_phone) { %>
+      <h3>Contact</h3>
+      <% if (school.contact_email) { %><p><%= school.contact_email %></p><% } %>
+      <% if (school.contact_phone) { %><p><%= school.contact_phone %></p><% } %>
+    <% } %>
+  </div>
+
+  <div class="dashboard-section">
+    <h3>Open Positions (<%= jobs.length %>)</h3>
+    <% if (jobs.length === 0) { %>
+      <p class="empty-state">No open positions right now.</p>
+    <% } else { %>
+      <% jobs.forEach(job => { %>
+        <a href="/jobs/<%= job.id %>" class="job-row">
+          <div>
+            <h4><%= job.title %></h4>
+            <p><%= job.job_type %> • <%= job.location || 'Remote' %></p>
+          </div>
+        </a>
+      <% }) %>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

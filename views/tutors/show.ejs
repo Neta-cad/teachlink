@@ -1,0 +1,68 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section page-narrow">
+  <%- include('../partials/alerts') %>
+
+  <div class="job-detail-header">
+    <% if (tutor.is_featured) { %><span class="featured-tag">Featured</span><% } %>
+    <h1><%= tutor.users.full_name %>
+      <% if (tutor.is_verified) { %><span class="verified-tag">✓ Verified</span><% } %>
+    </h1>
+    <div class="job-card-meta">
+      <% (tutor.subjects || []).forEach(s => { %><span><%= s %></span><% }) %>
+      <% if (tutor.location) { %><span><%= tutor.location %></span><% } %>
+      <% if (tutor.price_per_hour) { %><span>₦<%= tutor.price_per_hour %>/hr</span><% } %>
+    </div>
+  </div>
+
+  <div class="job-detail-body">
+    <h3>About</h3>
+    <p><%= tutor.bio || 'This tutor has not added a bio yet.' %></p>
+
+    <% if (tutor.qualifications) { %>
+      <h3>Qualifications</h3>
+      <p><%= tutor.qualifications %></p>
+    <% } %>
+
+    <% if (tutor.experience_years) { %>
+      <h3>Experience</h3>
+      <p><%= tutor.experience_years %> years</p>
+    <% } %>
+
+    <% if ((tutor.levels || []).length > 0) { %>
+      <h3>Levels Taught</h3>
+      <div class="job-card-meta">
+        <% tutor.levels.forEach(l => { %><span><%= l %></span><% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="job-apply-box">
+    <h3 style="margin-bottom:14px;">Contact</h3>
+    <% if (tutor.contact_visible) { %>
+      <p><strong>Email:</strong> <%= tutor.users.email %></p>
+      <% if (tutor.users.phone) { %><p><strong>Phone:</strong> <%= tutor.users.phone %></p><% } %>
+    <% } else { %>
+      <p class="empty-state">This tutor's contact info is only visible to Pro members. <a href="/upgrade">Upgrade to Pro</a> to unlock direct contact details across the platform.</p>
+    <% } %>
+  </div>
+
+  <div class="dashboard-section">
+    <h3>Reviews (<%= reviews.length %>)</h3>
+    <% if (reviews.length === 0) { %>
+      <p class="empty-state">No reviews yet.</p>
+    <% } else { %>
+      <% reviews.forEach(r => { %>
+        <div class="job-row">
+          <div>
+            <h4><%= r.users ? r.users.full_name : 'Anonymous' %> — <%= r.rating %>★</h4>
+            <p><%= r.comment %></p>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

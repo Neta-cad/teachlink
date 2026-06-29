@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-section">
+  <div class="page-header" style="text-align:center;">
+    <h1>Simple, Fair Pricing</h1>
+    <p>Start free. Upgrade anytime for more visibility and tools.</p>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <h3>School</h3>
+      <p class="price">₦15,000<span>/month</span></p>
+      <ul class="pricing-list">
+        <li>Unlimited job postings</li>
+        <li>Featured listings</li>
+        <li>Full applicant access</li>
+        <li>Analytics dashboard</li>
+        <li>Verified badge</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <h3>Tutor</h3>
+      <p class="price">₦5,000<span>/month</span></p>
+      <ul class="pricing-list">
+        <li>Unlimited subjects</li>
+        <li>Featured profile</li>
+        <li>Contact info visible</li>
+        <li>Booking calendar</li>
+        <li>Verified badge</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <h3>Job Seeker</h3>
+      <p class="price">₦3,000<span>/month</span></p>
+      <ul class="pricing-list">
+        <li>Unlimited applications</li>
+        <li>Profile boost</li>
+        <li>CV builder tool</li>
+        <li>Application tracking</li>
+        <li>Priority alerts</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <h3>Parent</h3>
+      <p class="price">₦3,000<span>/month</span></p>
+      <ul class="pricing-list">
+        <li>Unlimited tutor contacts</li>
+        <li>Priority booking</li>
+        <li>Premium resources</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <% if (user) { %>
+      <a href="/upgrade/pay" class="btn btn-primary">Upgrade Now</a>
+    <% } else { %>
+      <a href="/auth/register" class="btn btn-primary">Sign Up to Upgrade</a>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
