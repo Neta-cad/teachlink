@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="auth-page">
+  <div class="auth-card">
+    <h2>Create Your Account</h2>
+
+    <%- include('../partials/alerts') %>
+
+    <form action="/auth/register" method="POST" class="auth-form">
+      <label for="full_name">Full Name</label>
+      <input type="text" id="full_name" name="full_name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required minlength="6">
+
+      <label for="role">I am a...</label>
+      <select id="role" name="role" required>
+        <option value="" disabled selected>Select your role</option>
+        <option value="school">School Owner</option>
+        <option value="jobseeker">Job Seeker</option>
+        <option value="tutor">Tutor</option>
+        <option value="parent">Parent / Student</option>
+      </select>
+
+      <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="/auth/login">Login here</a></p>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
